@@ -21,7 +21,7 @@ export default function Home() {
       <section className="hero wrap" id="home">
         <div className="hero-copy">
           <p className="eyebrow"><span className="status-dot" /> CLOUD ENGINEERING · KATHMANDU, NEPAL</p>
-          <h1>Hello, I’m<br /><span>Jiya Maharjan.</span></h1>
+          <h1>Hello, I’m<br /><span>Jeeya Maharjan.</span></h1>
           <p className="hero-subtitle">Student. Class representative. Future cloud engineer.</p>
           <p className="hero-description">I’m an enthusiastic learner with a strong interest in AWS and cloud computing. I enjoy taking on new challenges, supporting my community, and building ideas that can make a difference.</p>
           <div className="hero-actions"><a className="button button-red" href="#work">Explore my work <Arrow /></a><a className="button button-light" href="#about">A little about me <Arrow diagonal /></a></div>
