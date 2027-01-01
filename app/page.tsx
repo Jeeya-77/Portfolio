@@ -1,3 +1,7 @@
+import Image from "next/image";
+import { Architecture, Launch } from "./Cloud";
+import portrait from "../jeeya_cutout.png";
+
 const Arrow = ({ diagonal = false }: { diagonal?: boolean }) => (
   <span aria-hidden="true" className="arrow">{diagonal ? "↗" : "→"}</span>
 );
@@ -12,9 +16,10 @@ const skills = [
 export default function Home() {
   return (
     <main>
+      <Launch />
       <header className="site-header wrap">
         <a className="brand" href="#home" aria-label="Jeeya Maharjan home"><span className="brand-mark">JM<span>.</span></span><span className="brand-copy"><b>Jeeya Maharjan</b><small>Cloud Engineering Student</small></span></a>
-        <nav aria-label="Main navigation"><a className="active" href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#contact">Contact</a></nav>
+        <nav aria-label="Main navigation"><a className="active" href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#certifications">Certificates</a><a href="#contact">Contact</a></nav>
         <a className="header-link" href="#contact">Let’s connect <Arrow diagonal /></a>
       </header>
 
@@ -27,14 +32,13 @@ export default function Home() {
           <div className="hero-actions"><a className="button button-red" href="#work">Explore my work <Arrow /></a><a className="button button-light" href="#about">A little about me <Arrow diagonal /></a></div>
           <div className="hero-note"><span className="note-line" /> Always learning, always building</div>
         </div>
-        <div className="hero-art" aria-label="Cloud engineering illustration">
-          <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-          <div className="art-grid" />
-          <div className="art-cloud"><span /><span /><span /><i /></div>
-          <div className="cloud-card"><div className="card-top"><span className="aws-mark">aws</span><span className="live-label"><i /> LEARNING</span></div><div className="terminal-line"><b>$</b> building in the cloud<span className="cursor">_</span></div><div className="terminal-rule"><i /><i /><i /></div></div>
-          <div className="float-chip chip-top"><span>✳</span> Curious mind</div>
-          <div className="float-chip chip-bottom"><span>01</span> Student · Leader · Builder</div>
-          <div className="art-caption">A future built<br />one idea at a time<span>↘</span></div>
+        <div className="hero-art hero-portrait" aria-label="Portrait of Jeeya Maharjan">
+          <div className="portrait-orbit" />
+          <svg className="net" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12 22 H30 L50 50 M88 30 H72 L50 50 M10 70 H28 L50 50 M90 74 H70 L50 50" /></svg>
+          {["EC2", "S3", "RDS", "SNS"].map((n) => <span className={`chip chip-${n}`} key={n}>{n}</span>)}
+          <Image className="hero-portrait-image" src={portrait} alt="Jeeya Maharjan" fill priority sizes="(max-width: 650px) 100vw, 45vw" />
+          <span className="hero-portrait-label">Jeeya Maharjan <i>✳</i></span>
+          <span className="hero-portrait-note">LEARNING · LEADING · GROWING</span>
         </div>
         <a className="scroll-cue" href="#about"><span>SCROLL TO DISCOVER</span><i /></a>
       </section>
@@ -49,6 +53,14 @@ export default function Home() {
       <section className="skills-section" id="skills"><div className="wrap"><div className="section-heading"><div><p className="eyebrow">WHAT I BRING</p><h2>Skills in progress.<br /><span>Ambition in motion.</span></h2></div><p className="section-intro">Every new concept is a chance to grow. Here are the areas I’m exploring and the strengths I bring to every team.</p></div><div className="skill-grid">{skills.map((skill) => <article className="skill-card" key={skill.number}><div className="skill-card-top"><span className="skill-number">{skill.number}</span><span className="skill-arrow"><Arrow diagonal /></span></div><h3>{skill.title}</h3><p>{skill.detail}</p><div className="skill-accent"><i /></div></article>)}</div></div></section>
 
       <section className="work-section wrap" id="work"><div className="section-heading work-heading"><div><p className="eyebrow">A PROJECT I CARE ABOUT</p><h2>Building for<br /><span>better care.</span></h2></div><p className="section-intro">A student project shaped around a simple belief: healthcare feels better when everyone is connected.</p></div><article className="project-card"><div className="project-visual"><div className="project-topline"><span>FEATURED PROJECT</span><span>01 / 01</span></div><div className="project-emblem"><div className="emblem-cross">+</div><span>mero<br /><b>swasthya</b></span></div><div className="patient-ui"><div className="ui-header"><span className="ui-avatar">JM</span><span>Care overview<small>Patient dashboard</small></span><span className="ui-menu">···</span></div><div className="ui-progress"><span>CARE JOURNEY</span><b>On track</b><i><em /></i></div><div className="ui-doctor"><span className="doctor-icon">✚</span><span>Care team<small>Patient + doctor connected</small></span><span className="connected">● CONNECTED</span></div></div><span className="project-orbit" /></div><div className="project-details"><div className="project-meta"><span>HEALTHCARE · STUDENT PROJECT</span><span>01</span></div><h3>Mero Swasthya</h3><p>A patient care tracking concept designed to bring patients and doctors closer together. The goal is an all-in-one place to follow a patient’s journey and make care coordination feel clearer.</p><div className="project-tags"><span>Patient care</span><span>Care coordination</span><span>Digital health</span></div><a className="text-link" href="#contact">Let’s talk about it <Arrow diagonal /></a></div></article></section>
+
+      <Architecture />
+
+      <section className="certifications-section wrap" id="certifications"><div className="section-heading"><div><p className="eyebrow">LEARNING IN THE CLOUD</p><h2>AWS certificates.<br /><span>Curiosity, documented.</span></h2></div><p className="section-intro">A few milestones from my ongoing journey into cloud computing and Amazon Web Services.</p></div><div className="certificate-grid">{[
+        { number: "01", title: "AWS Certificate", href: "https://drive.google.com/file/d/1KwshKM3XzqwGjp2c74ZDYlISFL2HfZRQ/view?usp=sharing" },
+        { number: "02", title: "AWS Certificate", href: "https://drive.google.com/file/d/17KZfJPa6SwtJnQLk77gQsNicQUVQmYJE/view?usp=sharing" },
+        { number: "03", title: "AWS Certificate", href: "https://drive.google.com/file/d/17wKNFMHf_yQeZgv0LTFQNVLJECpjV8Bf/view?usp=sharing" },
+      ].map((certificate) => <a className="certificate-card" href={certificate.href} target="_blank" rel="noreferrer" key={certificate.number}><span className="certificate-number">{certificate.number} / AWS</span><span className="certificate-seal" aria-hidden="true">aws<span>✦</span></span><span className="certificate-title">{certificate.title}</span><span className="certificate-detail">Amazon Web Services · Certificate of completion</span><span className="certificate-link">View certificate <Arrow diagonal /></span></a>)}</div></section>
 
       <section className="contact-wrap wrap" id="contact"><div className="contact-card"><div className="contact-pattern pattern-left" /><div className="contact-pattern pattern-right" /><div className="contact-content"><p className="eyebrow">HAVE A QUESTION OR AN IDEA?</p><h2>Let’s build something<br /><span>worth learning from.</span></h2><p>I’m always happy to connect with curious people, fellow students, and cloud enthusiasts.</p><a className="button button-red" href="mailto:">Say hello <Arrow diagonal /></a></div><div className="contact-aside"><span className="contact-aside-label">CURRENTLY EXPLORING</span><b>AWS &<br />cloud computing</b><span className="aside-arrow">↗</span></div></div></section>
 
